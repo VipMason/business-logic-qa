@@ -33,6 +33,8 @@ Write `测试内容` as one fluent, information-dense sentence rather than multi
 
 ### Summary Block (Placed Above Table)
 
+Save each module's QA draft file by default to `{project-root}/business-docs/测试底稿/{module}-测试底稿.md` (creating `business-docs/测试底稿/` if needed, honoring any user-specified destination). Keep upstream links relative (e.g., `../业务梳理/{topic}业务梳理.md`).
+
 ```markdown
 ## 测试摘要
 - **测试范围**：<应用形态列表> — <模块名称>（测试环境：<URL> | 环境模式：`local-qa` / `staging-canary` / `prod-readonly` | 测试库：<DB 或 N/A>）

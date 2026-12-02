@@ -1,4 +1,4 @@
 interface:
   display_name: "Business Logic QA"
   short_description: "Execute UI and Unit/API QA checks with environment guardrails and generate 7-column defect drafts"
-  default_prompt: "Use $business-logic-qa to verify this project or module (consuming docs/业务梳理/*测试矩阵.md and docs/启动部署/*启动与部署.md if present), enforce environment guardrails, deliver the 7-column failed-only defect sheet, and surgically sync verified results back upstream."
+  default_prompt: "Use $business-logic-qa to verify this project or module (consuming business-docs/业务梳理/*测试矩阵.md and business-docs/启动部署/*启动与部署.md if present), enforce environment guardrails, save the 7-column failed-only defect sheet under business-docs/测试底稿/, and surgically sync verified results back upstream."

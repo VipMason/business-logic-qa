@@ -33,7 +33,7 @@ Verify real business executability—across both happy paths and non-standard/bo
 ## Phase 1: Upstream Handoff Consumption & Adaptive Pre-Scan
 
 1. **Detect upstream `business-logic-review` deliverables first**:
-   - Look in `{project-root}/docs/业务梳理/` (or user-specified doc path) for `*测试矩阵.md` and `*业务梳理.md`, and in `{project-root}/docs/启动部署/` for `*启动与部署.md`.
+   - Look in `{project-root}/business-docs/业务梳理/` (falling back to legacy `{project-root}/docs/业务梳理/` if present, or user-specified doc path) for `*测试矩阵.md` and `*业务梳理.md`, and in `{project-root}/business-docs/启动部署/` (fallback `docs/启动部署/`) for `*启动与部署.md`. Also check `{project-root}/business-docs/测试底稿/` when retesting prior QA drafts.
    - **Matrix found**: Load the target module's cases (`T01..Tn`) directly, keeping `S/R/Q` traceability, priority (`P0/P1/P2`), layer (`[UI]/[API]/[Unit]/[Job]`), and `允许环境`. Confirm whether architecture/routes changed since the matrix was written and flag any newly discovered gaps as additional cases.
    - **Only `*业务梳理.md` or PRD found / standalone mode**: Survey the repo's actual router/menu definitions across all existing surfaces, backend endpoints, schema/migrations, and existing test runners; apply [references/bug-checklist.md](./references/bug-checklist.md) (including §8 non-standard/unit edge patterns) to synthesize an internal `P0/P1/P2` test checklist, and optionally mention that running `business-logic-review` first produces a reusable full-coverage matrix.
 2. **Cross-session resume & Retest mode**:
@@ -58,7 +58,7 @@ Verify real business executability—across both happy paths and non-standard/bo
    - Approved canary test account / synthetic name prefix (if `staging-canary`);
    - Explicit forbidden zones (e.g., global configs, real customer messaging, payments).
 3. **Local probe & startup (`local-qa`)**:
-   - Check `{project-root}/docs/启动部署/*启动与部署.md` (if present) for documented working directories, startup commands, readiness checks, and known environment blockers.
+   - Check `{project-root}/business-docs/启动部署/*启动与部署.md` (fallback `docs/启动部署/*启动与部署.md` if present) for documented working directories, startup commands, readiness checks, and known environment blockers.
    - Probe the running frontend via the browser agent directly against the target URL first—never probe local app ports (`5173`/`5174`/`8080`) with `curl`, `netstat`, `ps`, or `lsof`.
    - Start missing dev servers as background daemons using documented project commands and verify readiness in task logs.
    - Follow the DB safety guardrail: create an isolated `<db_name>_qa` database if local schema is outdated or risky to touch, stripping hardcoded `CREATE DATABASE` / `USE` statements in a temporary pipe without modifying repo files. Record any SQL dialect failures (e.g., `ADD COLUMN IF NOT EXISTS` on MySQL 8.0) as defects.
@@ -87,9 +87,9 @@ Verify real business executability—across both happy paths and non-standard/bo
    - Include environment mode, total checked/passed/failed/skipped counts, and **matrix coverage (`P0/P1/P2` and `UI` vs. `Unit/API`)** in the summary block above the table.
    - Tag `测试模块` with upstream traceability when available (e.g., `订单列表（S07/T14）`).
    - Write each `测试内容` as **one clear, self-contained sentence** (`where/action + expected + actual`).
-   - Deliver both a Markdown artifact and the Markdown table + Excel-ready TSV block in chat, then ask the user which module to verify next.
+   - Deliver the 7-column failed-only QA test draft to `{project-root}/business-docs/测试底稿/{module}-测试底稿.md` (creating `business-docs/测试底稿/` if needed, honoring any user-specified destination; never commit sensitive screenshots or logs) **and** present the Markdown table + Excel-ready TSV block in chat, then ask the user which module to verify next.
 2. **Surgical write-back to `business-logic-review` deliverables (when present)**:
-   - **Update `{topic}测试矩阵.md`**: Update the executed module's rows (`执行状态` -> `通过` / `不通过` / `阻塞` / `跳过(线上只读保护)` and `关联缺陷` -> link/row ref). When real testing uncovers a new defect not already listed in the matrix, **append it as a new `Txx` row** at the end of that module's table (with `场景分类`, `P0/P1/P2`, verification layer, `允许环境`, `执行状态=不通过`, and `关联缺陷`) so future regressions never miss it, then refresh the top coverage summary table.
+   - **Update `{topic}测试矩阵.md`**: Update the executed module's rows (`执行状态` -> `通过` / `不通过` / `阻塞` / `跳过(线上只读保护)` and `关联缺陷` -> relative link `../测试底稿/{module}-测试底稿.md` + row ref). When real testing uncovers a new defect not already listed in the matrix, **append it as a new `Txx` row** at the end of that module's table (with `场景分类`, `P0/P1/P2`, verification layer, `允许环境`, `执行状态=不通过`, and `关联缺陷`) so future regressions never miss it, then refresh the top coverage summary table.
    - **Retest closure**: In retest mode, flip verified fixed rows to `通过` (or `通过(已复测)`), update the corresponding `已实测存在缺陷` notes in `{topic}业务梳理.md` to `已修复通过(日期)`, and report both closed/fixed items and remaining `不通过` items in the summary.
    - **Surgical update to `{topic}业务梳理.md`**: Upgrade tested `未核实（仅代码静态分析）` markers to observed outcomes (`已实测通过(日期)` or `已实测存在缺陷(见测试底稿 #N)`), and populate `UI 实测证据` in §5 `待确认问题` without altering approved rule definitions or rewriting unrelated narrative.
    - **Leave `{topic}逻辑流程图.html` untouched** during single-module runs unless live verification disproves a documented flow/handoff or the user explicitly asks to rebuild and verify the HTML diagram.
