@@ -1,10 +1,10 @@
-# Business Logic QA
+# Business Logic Test
 
 面向 Codex / Agent 的架构自适应业务逻辑测试与 QA 底稿生成技能。支持消费上游 `business-logic-review` 产出的 `{topic}测试矩阵.md`、`{topic}业务梳理.md` 与 `business-docs/启动部署/{topic}启动与部署.md`，也支持在没有上游文档时独立扫描代码、路由与单测套件，在安全环境护栏下执行 **UI + Unit/API 双轨验证**，默认将 7 列「不通过」缺陷底稿保存到目标项目的 `business-docs/测试底稿/`，并将真实核验结果精准回写上游文档。
 
 同系列闭环技能：
 - [`business-logic-review`](https://github.com/VipMason/business-logic-review)：业务梳理 + 离线流程图 + 启动部署说明 + `{topic}测试矩阵.md`
-- [`business-logic-qa`](https://github.com/VipMason/business-logic-qa)：双轨 QA 验证、环境护栏（`local-qa` / `staging-canary` / `prod-readonly`）、7 列底稿、复测模式与精准回写
+- [`business-logic-test`](https://github.com/VipMason/business-logic-qa)：双轨 QA 验证、环境护栏（`local-qa` / `staging-canary` / `prod-readonly`）、7 列底稿、复测模式与精准回写
 - [`business-logic-fix`](https://github.com/VipMason/business-logic-fix)：根因定位、多端同源横扫、规则歧义门禁、回归测试与构建验证
 
 ## 核心能力
@@ -23,15 +23,15 @@
 
 ```powershell
 # 方式 A：通过 skills CLI 安装
-npx skills add VipMason/business-logic-qa
+npx skills add VipMason/business-logic-qa --skill business-logic-test
 
 # 方式 B：克隆到 Codex 本地技能目录
-git clone https://github.com/VipMason/business-logic-qa.git "$env:USERPROFILE/.codex/skills/business-logic-qa"
+git clone https://github.com/VipMason/business-logic-qa.git "$env:USERPROFILE/.codex/skills/business-logic-test"
 ```
 
-在目标项目聊天里直接调用 `$business-logic-qa`：
+在目标项目聊天里直接调用 `$business-logic-test`：
 
-> 使用 $business-logic-qa 按 business-docs/业务梳理/ 中的测试矩阵在本地测试数据库逐模块验证业务逻辑，并把测试底稿保存到 business-docs/测试底稿/。
+> 使用 $business-logic-test 按 business-docs/业务梳理/ 中的测试矩阵在本地测试数据库逐模块验证业务逻辑，并把测试底稿保存到 business-docs/测试底稿/。
 
 已有 Git 克隆可使用 `git pull --ff-only` 更新。
 
@@ -42,6 +42,8 @@ git clone https://github.com/VipMason/business-logic-qa.git "$env:USERPROFILE/.c
 从 [SKILL.md](SKILL.md) 查看执行流程，从 [output-template.md](references/output-template.md) 查看 7 列底稿规范，从 [bug-checklist.md](references/bug-checklist.md) 查看高频缺陷核查清单。
 
 ## 版本记录
+
+- **v0.1.2** · 技能更名为 business-logic-test，沿用原 GitHub 仓库。
 
 - **v0.1.1** · 默认产物输出路径统一调整为 `{project-root}/business-docs/测试底稿/`，并与上游 `business-docs/业务梳理/` 及 `business-docs/启动部署/` 对齐（兼容旧项目 `docs/` 目录回退读取）。
 - **v0.1.0** · 首个公开发布版本：支持架构自适应测试、消费 `business-logic-review` 测试矩阵、UI + Unit/API 双轨测试、三档环境护栏、跨会话续测与复测模式、7 列底稿导出与上游精准回写。
